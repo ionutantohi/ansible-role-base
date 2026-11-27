@@ -4,10 +4,12 @@
   become: yes
 
 - name: remove stale known_hosts entry for this box
+  become: no
   local_action:
     module: known_hosts
     name: "{{ inventory_hostname }}"
     state: absent
+  throttle: 1
 
 - name: mask tmp.mount so /tmp stays on disk instead of tmpfs
   systemd:
