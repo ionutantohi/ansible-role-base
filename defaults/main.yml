@@ -12,8 +12,6 @@ apt_default_packages:
   - unattended-upgrades
   - cron
   - chrony
-  - certbot
-  - python3-certbot-nginx
   - redis-server
   - supervisor
 apt_extra_packages: []
